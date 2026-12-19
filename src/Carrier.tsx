@@ -1,3 +1,4 @@
+import { Gesture, Flourish } from './Gesture'
 // Draw the limbs independently so feet can step without moving the card or the hands.
 const uniforms = {
   akshat: {
@@ -67,7 +68,7 @@ function Dhruv() {
       </g>
       <path d="M50 46q6 7 12 0M30 82h51" fill="none" />
       <circle cx="56" cy="65" r="11" fill="#2254d6" />
-      <circle cx="56" cy="65" r="5" fill="#a2f1ff" />
+      <circle className="power" cx="56" cy="65" r="5" fill="#a2f1ff" />
       <rect x="34" y="97" width="44" height="14" rx="3" fill="#667ea5" />
       {[22, 77].map((x) => (
         <g key={x} transform={'translate(' + x + ' 96)'}>
@@ -75,19 +76,19 @@ function Dhruv() {
           <path d="m3 8 7-4m-7 10 7-4m-7 10 7-4" stroke="#6486ad" strokeWidth="2" />
         </g>
       ))}
-      <path d="M29 58Q9 60 11 13M83 58Q103 60 101 13" fill="none" strokeWidth="7" />
-      <path
-        d="M29 58Q9 60 11 13M83 58Q103 60 101 13"
-        fill="none"
-        stroke="#638bfd"
-        strokeWidth="3"
-      />
-      <rect x="4" y="3" width="16" height="12" rx="5" fill="#f7fbff" />
-      <rect x="92" y="3" width="16" height="12" rx="5" fill="#f7fbff" />
+      {[0, 1].map((i) => (
+        <g key={i} transform={i ? 'translate(112 0) scale(-1 1)' : undefined}>
+          <g className="antenna">
+            <path d="M29 58Q9 60 11 13" fill="none" strokeWidth="7" />
+            <path d="M29 58Q9 60 11 13" fill="none" stroke="#638bfd" strokeWidth="3" />
+            <rect x="4" y="3" width="16" height="12" rx="5" fill="#f7fbff" />
+          </g>
+        </g>
+      ))}
     </>
   )
 }
-function Walker({ id }: { id: keyof typeof uniforms }) {
+function Walker({ id, performing }: { id: keyof typeof uniforms; performing: boolean }) {
   const { hair, face, shirt, pants, fringe, glasses } = uniforms[id]
   const girl = id === 'keerti'
   return (
@@ -100,11 +101,15 @@ function Walker({ id }: { id: keyof typeof uniforms }) {
             <path fill="#fbfcff" d="M38 106q6 4 12 1l1 10H30q-3-8 8-11Z" />
             <path d="M31 114h18" stroke="#5b81be" strokeWidth="1.6" />
           </g>
-          <path d="M45 72Q16 62 12 15" fill="none" strokeWidth="13" />
-          <path d="M45 72Q16 62 12 15" fill="none" stroke={face} strokeWidth="8" />
-          <path fill={shirt} d="M44 64L28 51 17 63Q24 76 41 81Z" />
-          <path fill={face} d="M17 18Q7 21 5 13Q2 3 8 3Q11-1 14 3Q20 2 19 9Q24 10 17 18Z" />
-          <path d="M9 4v5m5-5v5" strokeWidth="1.3" stroke="#a65b47" />
+          {!performing && (
+            <>
+              <path d="M45 72Q16 62 12 15" fill="none" strokeWidth="13" />
+              <path d="M45 72Q16 62 12 15" fill="none" stroke={face} strokeWidth="8" />
+              <path fill={shirt} d="M44 64L28 51 17 63Q24 76 41 81Z" />
+              <path fill={face} d="M17 18Q7 21 5 13Q2 3 8 3Q11-1 14 3Q20 2 19 9Q24 10 17 18Z" />
+              <path d="M9 4v5m5-5v5" strokeWidth="1.3" stroke="#a65b47" />
+            </>
+          )}
         </g>
       ))}
       <path d="M41 64L36 95Q56 100 76 95L71 64Z" fill={shirt} />
@@ -130,50 +135,54 @@ function Walker({ id }: { id: keyof typeof uniforms }) {
           <path d="M51 83h10v9H51z" fill="white" strokeWidth="1.4" />
         </>
       )}
-      <path fill={face} d="M28 40Q17 36 19 48Q20 55 29 54M84 40Q95 36 93 48Q92 55 83 54" />
-      <path fill={face} d="M26 35Q26 10 56 10Q86 10 86 35L85 50Q83 71 56 72Q29 71 27 51Z" />
-      <path fill={hair} d={fringe} />
-      <path d="M36 17q7-6 18-6" stroke="#ffffff" opacity=".21" strokeWidth="3" fill="none" />
-      <g fill="#f87e68" opacity=".61" stroke="none">
-        <ellipse cx="36" cy="55" rx="6" ry="3" />
-        <ellipse cx="76" cy="55" rx="6" ry="3" />
-      </g>
-      <path d="M37 36q4-3 10-1m18 0q6-2 10 1" fill="none" strokeWidth="2" />
-      <g className="blink" fill="#19243a" stroke="none">
-        {[43, 69].map((x) => (
-          <g key={x}>
-            <ellipse cx={x} cy="46" rx="3.5" ry="5" />
-            <circle cx={x + 1} cy="44" r="1.3" fill="white" />
+      <g className="head">
+        <path fill={face} d="M28 40Q17 36 19 48Q20 55 29 54M84 40Q95 36 93 48Q92 55 83 54" />
+        <path fill={face} d="M26 35Q26 10 56 10Q86 10 86 35L85 50Q83 71 56 72Q29 71 27 51Z" />
+        <path fill={hair} d={fringe} />
+        <path d="M36 17q7-6 18-6" stroke="#ffffff" opacity=".21" strokeWidth="3" fill="none" />
+        <g fill="#f87e68" opacity=".61" stroke="none">
+          <ellipse cx="36" cy="55" rx="6" ry="3" />
+          <ellipse cx="76" cy="55" rx="6" ry="3" />
+        </g>
+        <path d="M37 36q4-3 10-1m18 0q6-2 10 1" fill="none" strokeWidth="2" />
+        <g className="blink" fill="#19243a" stroke="none">
+          {[43, 69].map((x) => (
+            <g key={x} className={x === 69 ? 'right-eye' : 'left-eye'}>
+              <ellipse cx={x} cy="46" rx="3.5" ry="5" />
+              <circle cx={x + 1} cy="44" r="1.3" fill="white" />
+            </g>
+          ))}
+          {girl && <path d="M41 44l-4-2m34 2 4-2" stroke="#19243a" strokeWidth="2" />}
+        </g>
+        {performing && <path className="wink" d="M64 47q5-6 10 0" fill="none" strokeWidth="3" />}
+        {glasses && (
+          <g fill="#ffffff18" stroke="#172745" strokeWidth="2.25">
+            <rect x="30" y="38" width="23" height="16" rx="6" />
+            <rect x="59" y="38" width="23" height="16" rx="6" />
+            <path d="M53 44q3-3 6 0M26 41l4 2m52 0 4-2" />
           </g>
-        ))}
-        {girl && <path d="M41 44l-4-2m34 2 4-2" stroke="#19243a" strokeWidth="2" />}
+        )}
+        {id === 'anmol' && <path d="M32 59q22 19 48 0Q56 84 32 59" fill={hair} stroke="none" />}
+        {id === 'utkarsh' || id === 'madhav' ? (
+          <path d="M50 58q6 6 12 0" fill="none" />
+        ) : (
+          <path d="M50 57h12q-6 13-12 0Z" fill="#f36361" strokeWidth="2" />
+        )}
+        {girl && (
+          <g fill="#ffd967" strokeWidth="1.4">
+            <circle cx="24" cy="55" r="3" />
+            <circle cx="88" cy="55" r="3" />
+          </g>
+        )}
       </g>
-      {glasses && (
-        <g fill="#ffffff18" stroke="#172745" strokeWidth="2.25">
-          <rect x="30" y="38" width="23" height="16" rx="6" />
-          <rect x="59" y="38" width="23" height="16" rx="6" />
-          <path d="M53 44q3-3 6 0M26 41l4 2m52 0 4-2" />
-        </g>
-      )}
-      {id === 'anmol' && <path d="M32 59q22 19 48 0Q56 84 32 59" fill={hair} stroke="none" />}
-      {id === 'utkarsh' || id === 'madhav' ? (
-        <path d="M50 58q6 6 12 0" fill="none" />
-      ) : (
-        <path d="M50 57h12q-6 13-12 0Z" fill="#f36361" strokeWidth="2" />
-      )}
-      {girl && (
-        <g fill="#ffd967" strokeWidth="1.4">
-          <circle cx="24" cy="55" r="3" />
-          <circle cx="88" cy="55" r="3" />
-        </g>
-      )}
+      {performing && <Gesture id={id} face={face} shirt={shirt} />}
     </>
   )
 }
-export default function Carrier({ id }: { id: string }) {
+export default function Carrier({ id, performing = false }: { id: string; performing?: boolean }) {
   return (
     <svg
-      className="carrier"
+      className={performing ? 'performer' : 'carrier'}
       viewBox="0 0 112 120"
       aria-hidden="true"
       stroke="#192642"
@@ -181,7 +190,12 @@ export default function Carrier({ id }: { id: string }) {
       strokeLinejoin="round"
       strokeLinecap="round"
     >
-      {id === 'dhruv' ? <Dhruv /> : <Walker id={id as keyof typeof uniforms} />}
+      {id === 'dhruv' ? (
+        <Dhruv />
+      ) : (
+        <Walker id={id as keyof typeof uniforms} performing={performing} />
+      )}
+      {performing && <Flourish id={id} />}
     </svg>
   )
 }

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import Carrier from './Carrier'
+import CardEmote from './CardEmote'
 import type { Person } from './directory'
 const number = (i: number) => String(i + 1).padStart(2, '0')
 
@@ -288,6 +289,7 @@ export function Profile({
           </>
         ) : (
           <>
+            <CardEmote key={p.id} p={p} />
             <div className="paper-frame">
               <div className={'turn' + (back || qr ? ' reversed' : '')}>
                 <div className="face" inert={back || qr}>
