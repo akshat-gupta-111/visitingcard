@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, Orbit, Pause, Play } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  LayoutGrid,
+  Orbit,
+  Pause,
+  Play,
+  QrCode,
+} from 'lucide-react'
 import { Card, Profile } from './Card'
-import Sky from './Sky'
+import { useOrbit } from './useOrbit'
 import initial from './team.json'
 import { directory } from './directory'
 import './style.css'
@@ -26,23 +35,25 @@ function Directory() {
   }, [])
   const [active, setActive] = useState(Math.max(0, currentCard()))
   const [open, setOpen] = useState(currentCard)
+  const [qr, setQr] = useState(false)
   const [grid, setGrid] = useState(false)
   const [running, setRunning] = useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [held, setHeld] = useState(false)
   const start = useRef<number | null>(null),
     dragged = useRef(false)
   const stage = useRef<HTMLDivElement>(null)
+  const orbit = useOrbit(stage, active, grid, team.length)
   const move = (by: number) => setActive((i) => wrap(i + by))
   useEffect(() => {
-    if (!running || grid || held || open >= 0) return
+    if (!running || grid || held || open >= 0 || qr) return
     const id = setInterval(() => {
       if (!document.hidden && !stage.current?.querySelector('a:hover, :focus-visible')) move(1)
     }, 5200)
     return () => clearInterval(id)
-  }, [running, grid, held, open, active])
+  }, [running, grid, held, open, active, qr])
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (open >= 0 || grid) return
+      if (open >= 0 || grid || qr) return
       if (e.key === 'ArrowLeft') move(-1)
       if (e.key === 'ArrowRight') move(1)
     }
@@ -57,7 +68,7 @@ function Directory() {
       removeEventListener('keydown', key)
       removeEventListener('popstate', pop)
     }
-  }, [open, grid])
+  }, [open, grid, qr])
   function show(i: number) {
     setActive(i)
     setOpen(i)
@@ -83,8 +94,8 @@ function Directory() {
     if (Math.abs(dx) < 5 && !dragged.current) return
     dragged.current = true
     const width = e.currentTarget.querySelector<HTMLElement>('.slot')!.offsetWidth
-    const shift = Math.max(-0.65, Math.min(0.65, dx / width))
-    e.currentTarget.style.setProperty('--shift', String(shift))
+    const shift = Math.max(-1, Math.min(1, dx / width))
+    orbit.drag(shift)
     e.currentTarget.classList.add('dragging')
   }
   function release(e: PointerEvent<HTMLDivElement>) {
@@ -92,29 +103,20 @@ function Directory() {
     const dx = e.clientX - start.current
     start.current = null
     e.currentTarget.classList.remove('dragging')
-    e.currentTarget.style.removeProperty('--shift')
+
     setHeld(false)
     if (e.type === 'pointerup' && Math.abs(dx) > 34) {
       dragged.current = true
       move(dx < 0 ? 1 : -1)
-    }
+    } else if (dragged.current) orbit.reset()
   }
   return (
     <>
-      <Sky />
       <header>
         <a href="/" className="brand">
           <img src="/mark.webp" alt="" />
           Daksh Dynamics
         </a>
-        <div className="modes">
-          <button aria-label="Orbit view" aria-pressed={!grid} onClick={() => setGrid(false)}>
-            <Orbit /> <span>Orbit</span>
-          </button>
-          <button aria-label="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}>
-            <LayoutGrid /> <span>Grid</span>
-          </button>
-        </div>
         <a
           href={home}
           className="site"
@@ -125,13 +127,28 @@ function Directory() {
           <span>Visit website</span>
           <ArrowUpRight size={17} />
         </a>
+        <button className="team-qr" onClick={() => setQr(true)} aria-label="Open team QR code">
+          <QrCode size={18} />
+          Team QR
+        </button>
       </header>
       <main className={grid ? 'grid' : 'orbit'}>
         <div className="intro">
           <h1>
-            Meet the <em>team</em>
+            Meet the{' '}
+            <em>
+              team
+              <svg viewBox="0 0 180 15" aria-hidden="true">
+                <path
+                  d="M4 12Q65-2 174 5Q116 4 39 13"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="3.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </em>
           </h1>
-          <p>Select a card to explore a profile</p>
         </div>
         <div
           ref={stage}
@@ -152,57 +169,67 @@ function Directory() {
           onDragStart={(e) => e.preventDefault()}
         >
           {!grid && (
-            <div className="rings" aria-hidden>
-              <i />
-              <i />
-              <i />
-              <b />
-              <b />
-              <b />
-              <b />
+            <div className="track" aria-hidden="true">
+              <svg viewBox="0 0 1000 500" preserveAspectRatio="none">
+                <ellipse cx="500" cy="250" rx="474" ry="240" strokeDasharray="7 9" />
+                <ellipse cx="500" cy="250" rx="496" ry="250" />
+                <ellipse cx="500" cy="250" rx="452" ry="230" />
+                <path d="M165 410l-22-1 7-17m695 15 22-1-7-17" />
+              </svg>
             </div>
           )}
           {team.map((p, i) => {
             const half = Math.floor(team.length / 2)
             const offset = wrap(i - active + half) - half
             return (
-              <div key={p.id} className="slot" data-step={offset} inert={!grid && offset === -half}>
+              <div key={p.id} className="slot" data-step={offset}>
                 <Card p={p} index={i} focusable={grid || offset === 0} onOpen={() => show(i)} />
               </div>
             )
           })}
         </div>
-        {!grid && (
-          <nav aria-label="Carousel controls">
-            <button className="round" aria-label="Previous card" onClick={() => move(-1)}>
-              <ArrowLeft />
+        <div className="toolbar">
+          <div className="modes">
+            <button aria-label="Orbit view" aria-pressed={!grid} onClick={() => setGrid(false)}>
+              <Orbit /> <span>Orbit</span>
             </button>
-            <span className="sr-only" aria-live={running ? 'off' : 'polite'}>
-              {team[active].name}, {active + 1} of {team.length}
-            </span>
-            <div className="dots">
-              {team.map((p, i) => (
-                <button
-                  key={p.id}
-                  onClick={() => setActive(i)}
-                  aria-label={'Show ' + p.name}
-                  aria-current={i === active}
-                />
-              ))}
-            </div>
-            <button className="round" aria-label="Next card" onClick={() => move(1)}>
-              <ArrowRight />
+            <button aria-label="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}>
+              <LayoutGrid /> <span>Grid</span>
             </button>
-            <button
-              className="pause"
-              aria-label={running ? 'Pause rotation' : 'Start rotation'}
-              onClick={() => setRunning(!running)}
-            >
-              {running ? <Pause /> : <Play />}
-            </button>
-          </nav>
-        )}
+          </div>
+          {!grid && (
+            <nav aria-label="Carousel controls">
+              <button className="round" aria-label="Previous card" onClick={() => move(-1)}>
+                <ArrowLeft />
+              </button>
+              <span className="sr-only" aria-live={running ? 'off' : 'polite'}>
+                {team[active].name}, {active + 1} of {team.length}
+              </span>
+              <div className="dots">
+                {team.map((p, i) => (
+                  <button
+                    key={p.id}
+                    onClick={() => setActive(i)}
+                    aria-label={'Show ' + p.name}
+                    aria-current={i === active}
+                  />
+                ))}
+              </div>
+              <button className="round" aria-label="Next card" onClick={() => move(1)}>
+                <ArrowRight />
+              </button>
+              <button
+                className="pause"
+                aria-label={running ? 'Pause rotation' : 'Start rotation'}
+                onClick={() => setRunning(!running)}
+              >
+                {running ? <Pause /> : <Play />}
+              </button>
+            </nav>
+          )}
+        </div>
       </main>
+      {qr && <Profile p={team[0]} website close={() => setQr(false)} />}
       {open >= 0 && <Profile p={team[open]} close={close} />}
     </>
   )

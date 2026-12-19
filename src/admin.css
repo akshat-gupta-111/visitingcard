@@ -249,3 +249,53 @@ fieldset {
     flex-basis: 100%;
   }
 }
+.admin .panel {
+  background: white;
+  border-color: #d3e2f5;
+  box-shadow: 0 10px 30px #19589b11;
+}
+.admin .selection button {
+  background: white;
+  color: #264269;
+  border-color: #d3e1f2;
+}
+.admin .selection button[aria-pressed='true'],
+.admin .selection button:hover {
+  background: #e2efff;
+  color: #144092;
+  border-color: var(--blue);
+}
+.admin label,
+.admin .login p,
+.admin aside > p {
+  color: #324d74;
+}
+.admin input,
+.admin textarea {
+  background: #f9fbff;
+  border-color: #cfdff3;
+  color: var(--ink);
+}
+.admin .secondary {
+  background: #e7f0ff;
+  border-color: #bfd2ee;
+  color: #164da7;
+}
+.admin .secondary:hover {
+  background: #d8e8ff;
+}
+.admin .problem {
+  color: #a2232c;
+}
+.admin .success {
+  color: #025c4a;
+}
+.admin .form-actions {
+  border-color: #d9e4f4;
+}
+.admin .slot {
+  max-width: 390px;
+}
+.admin .login > svg {
+  color: var(--blue);
+}

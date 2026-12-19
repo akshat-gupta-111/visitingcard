@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
+import Carrier from './Carrier'
 import type { Person } from './directory'
 const number = (i: number) => String(i + 1).padStart(2, '0')
 
@@ -119,44 +120,78 @@ export function Card({
   focusable?: boolean
 }) {
   return (
-    <article className="card">
-      <div className="badge">
-        <img src="/mark.webp" alt="" />
-        <span>
-          DD <i /> {number(index)}
+    <>
+      <article className="card" data-robot={p.id === 'dhruv'}>
+        <div className="badge">
+          <img src="/mark.webp" alt="" />
+          Daksh Dynamics
+        </div>
+        <div className="caption">
+          <h2 style={{ fontSize: Math.min(7.05, 110 / Math.max(1, p.name.length)) + 'cqw' }}>
+            {p.name}
+          </h2>
+          <p>{p.title}</p>
+        </div>
+        <Contacts p={p} focusable={focusable} />
+        {p.id === 'dhruv' && !p.phone && !p.email && (
+          <div className="bot-copy">
+            Live demos &amp; morale
+            <br />
+            dhruv.akshatcodes.me
+          </div>
+        )}
+        <div className="actions">
+          <Links p={p} focusable={focusable} />
+          {p.id === 'dhruv' && (
+            <a
+              href={p.profile}
+              tabIndex={focusable ? 0 : -1}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Globe /> Dhruv OS
+            </a>
+          )}
+          <button
+            className="open"
+            tabIndex={focusable ? 0 : -1}
+            onClick={onOpen}
+            aria-label={'Open ' + p.name + '’s card'}
+          >
+            <ArrowUpRight />
+          </button>
+        </div>
+        <div className="print" aria-hidden="true" />
+        <Portrait p={p} />
+        <span className="serial" aria-hidden="true">
+          DD {number(index)}
         </span>
-      </div>
-      <Portrait p={p} />
-      <div className={'caption' + (p.name.length > 19 || p.title.length > 32 ? ' compact' : '')}>
-        <h2 className={p.name.length > 16 ? 'long' : ''}>{p.name}</h2>
-        <p>{p.title}</p>
-      </div>
-      <div className="actions">
-        <Links p={p} focusable={focusable} />
-        <button
-          className="open"
-          tabIndex={focusable ? 0 : -1}
-          onClick={onOpen}
-          aria-label={'Open ' + p.name + '’s card'}
-        >
-          <ArrowUpRight />
-        </button>
-      </div>
-    </article>
+      </article>
+      <Carrier id={p.id} />
+    </>
   )
 }
 
-export function Profile({ p, close }: { p: Person; close: () => void }) {
+export function Profile({
+  p,
+  close,
+  website = false,
+}: {
+  p: Person
+  close: () => void
+  website?: boolean
+}) {
   const ref = useRef<HTMLDialogElement>(null)
   const [copied, setCopied] = useState(false)
-  const [qr, setQr] = useState(false)
+  const [qr, setQr] = useState(website)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const url = location.origin + '/card/' + p.id
+  const url = website ? 'https://orbit.akshatcodes.me/' : location.origin + '/card/' + p.id
+  const label = website ? 'Daksh Orbit' : p.name
   function downloadQr() {
     if (!canvas.current) return
     const link = document.createElement('a')
     link.href = canvas.current.toDataURL('image/png')
-    link.download = p.name + ' - Daksh Orbit.png'
+    link.download = website ? 'Daksh Orbit QR.png' : p.name + ' - Daksh Orbit.png'
     link.click()
   }
   useEffect(() => {
@@ -199,7 +234,7 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
       ref={ref}
       onCancel={(e) => {
         e.preventDefault()
-        if (qr) setQr(false)
+        if (qr && !website) setQr(false)
         else close()
       }}
       onClick={(e) => {
@@ -208,17 +243,23 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
       aria-labelledby="profile-title"
     >
       <section className="profile">
-        <button className="round close" onClick={close} aria-label="Close profile">
+        <button
+          className="round close"
+          onClick={close}
+          aria-label={website ? 'Close QR code' : 'Close profile'}
+        >
           <X size={18} />
         </button>
-        <button
-          className="qr-toggle round"
-          aria-label={qr ? 'Back to profile' : 'Show QR code'}
-          title={qr ? 'Back to profile' : 'Show QR code'}
-          onClick={() => setQr(!qr)}
-        >
-          {qr ? <ArrowLeft size={18} /> : <QrCode size={18} />}
-        </button>
+        {!website && (
+          <button
+            className="qr-toggle round"
+            aria-label={qr ? 'Back to profile' : 'Show QR code'}
+            title={qr ? 'Back to profile' : 'Show QR code'}
+            onClick={() => setQr(!qr)}
+          >
+            {qr ? <ArrowLeft size={18} /> : <QrCode size={18} />}
+          </button>
+        )}
         <img className="profile-mark" src="/mark.webp" alt="Daksh Dynamics" />
         {qr ? (
           <div className="qr">
@@ -229,16 +270,18 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
               marginSize={4}
               level="M"
               fgColor="#08172e"
-              title={'QR code for ' + p.name}
+              title={'QR code for ' + label}
               style={{ width: '100%', height: 'auto' }}
             />
           </div>
         ) : (
           <Portrait p={p} />
         )}
-        <h2 id="profile-title">{p.name}</h2>
+        <h2 id="profile-title">{label}</h2>
         {qr ? (
-          <p className="scan">Scan to open this card</p>
+          <p className="scan">
+            {website ? 'Scan to meet the whole team' : 'Scan to open this card'}
+          </p>
         ) : (
           <>
             <div className="full-role">{p.role}</div>
@@ -248,7 +291,7 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
               <Links p={p} labels />
               <a href={p.profile} target="_blank" rel="noopener noreferrer">
                 <Globe size={18} />
-                Profile
+                {p.id === 'dhruv' ? 'Dhruv OS' : 'Profile'}
               </a>
             </div>
           </>

@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, LogOut, RotateCcw, Upload } from 'lucide-react'
-import Sky from './Sky'
 import { Card, Portrait, Profile } from './Card'
 import { directory, type Person, type Snapshot } from './directory'
 import initial from './team.json'
@@ -132,7 +131,6 @@ export default function Admin({ accessKey }: { accessKey: string }) {
   )
   return (
     <main className="admin">
-      <Sky />
       <header>
         <a href="/" className="brand">
           <img src="/mark.webp" alt="" />

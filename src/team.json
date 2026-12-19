@@ -76,5 +76,18 @@
     "title": "Robotics Engineer",
     "phone": "",
     "email": ""
+  },
+  {
+    "name": "Dhruv",
+    "image": "/team/dhruv.webp",
+    "id": "dhruv",
+    "role": "Team robot · Live demos & morale",
+    "bio": "I’m the one on wheels. I bring the blue lights to demo day, keep an eye on things with my camera, and help the team test ideas outside the simulator. My favourite perk? A parking spot next to the charger.",
+    "github": "",
+    "linkedin": "",
+    "profile": "https://dhruv.akshatcodes.me/",
+    "title": "Resident Robot",
+    "phone": "",
+    "email": ""
   }
 ]

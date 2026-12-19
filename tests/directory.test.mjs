@@ -25,14 +25,18 @@ function post(body, cookie = '', from = origin) {
   })
 }
 
-test('six unique profiles and their public links are available without a session', async () => {
+test('seven unique profiles and their public links are available without a session', async () => {
   const result = await fetch(url)
   assert.equal(result.status, 200)
   const data = await result.json()
   assert.equal(data.authorized, false)
-  assert.equal(data.team.length, 6)
-  assert.equal(new Set(data.team.map((p) => p.id)).size, 6)
+  assert.equal(data.team.length, 7)
+  assert.equal(new Set(data.team.map((p) => p.id)).size, 7)
   for (const p of data.team) {
+    if (p.id === 'dhruv') {
+      assert.equal(new URL(p.profile).hostname, 'dhruv.akshatcodes.me')
+      continue
+    }
     assert.equal(new URL(p.github).hostname, 'github.com')
     assert.match(new URL(p.linkedin).hostname, /^(www\.)?linkedin\.com$/)
   }
