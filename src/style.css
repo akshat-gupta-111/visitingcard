@@ -166,3 +166,9 @@ dialog::backdrop{background:#010615cb;backdrop-filter:blur(15px)}
  nav{margin:36px auto 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.compact{overflow-wrap:anywhere}
+.compact h2{font-size:6.3cqw;text-wrap:balance}
+.compact p{font-size:4cqw;text-wrap:balance}
+.card:has(.compact) .portrait{width:42cqw}
+.profile{overflow-wrap:anywhere}
+.bio{white-space:pre-line}
