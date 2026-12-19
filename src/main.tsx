@@ -24,11 +24,14 @@ function Directory(){
   const [grid,setGrid]=useState(false)
   const [running,setRunning]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [held,setHeld]=useState(false)
-  const start=useRef(0), dragged=useRef(false)
+  const start=useRef<number|null>(null), dragged=useRef(false)
+  const stage=useRef<HTMLDivElement>(null)
   const move=(by:number)=>setActive(i=>wrap(i+by))
   useEffect(()=>{
     if(!running || grid || held || open>=0)return
-    const id=setInterval(()=>move(1),5200)
+    const id=setInterval(()=>{
+      if(!document.hidden && !stage.current?.querySelector('a:hover, :focus-visible'))move(1)
+    },5200)
     return ()=>clearInterval(id)
   },[running,grid,held,open,active])
   useEffect(()=>{
@@ -56,16 +59,32 @@ function Directory(){
   }
   function down(e:PointerEvent){
     dragged.current=false
-    if(grid)return
+    if(grid || !e.isPrimary || e.button!==0)return
     start.current=e.clientX
     setHeld(true)
     ;(e.target as Element).setPointerCapture(e.pointerId)
   }
-  function up(e:PointerEvent){
-    setHeld(false)
-    if(grid)return
+  function drag(e:PointerEvent<HTMLDivElement>){
+    if(grid || start.current===null || !e.isPrimary)return
     const dx=e.clientX-start.current
-    if (Math.abs(dx)>34){dragged.current=true; move(dx<0?1:-1)}
+    if(Math.abs(dx)<5 && !dragged.current)return
+    dragged.current=true
+    const width=e.currentTarget.querySelector<HTMLElement>('.slot')!.offsetWidth
+    const shift=Math.max(-.65,Math.min(.65,dx/width))
+    e.currentTarget.style.setProperty('--shift',String(shift))
+    e.currentTarget.classList.add('dragging')
+  }
+  function release(e:PointerEvent<HTMLDivElement>){
+    if(start.current===null || !e.isPrimary)return
+    const dx=e.clientX-start.current
+    start.current=null
+    e.currentTarget.classList.remove('dragging')
+    e.currentTarget.style.removeProperty('--shift')
+    setHeld(false)
+    if(e.type==='pointerup' && Math.abs(dx)>34){
+      dragged.current=true
+      move(dx<0?1:-1)
+    }
   }
   return <>
     <Sky/>
@@ -82,19 +101,21 @@ function Directory(){
         <h1>Meet the <em>team</em></h1>
         <p>Select a card to explore a profile</p>
       </div>
-      <div className="stage" aria-label="Team cards" role="region" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>setHeld(false)}
+      <div ref={stage} className="stage" aria-label="Team cards" role="region" onPointerDown={down} onPointerMove={drag} onPointerUp={release} onPointerCancel={release}
         onClickCapture={e=>{if(dragged.current && e.detail){e.preventDefault();e.stopPropagation();dragged.current=false}}}
         onDragStart={e=>e.preventDefault()}>
         {!grid && <div className="rings" aria-hidden><i/><i/><i/><b/><b/><b/><b/></div>}
         {team.map((p,i)=>{
-          const offset=wrap(i-active+3)-3
-          return <div key={p.id} className="slot" data-step={offset} inert={!grid && offset===-3}>
-            <Card p={p} index={i} onOpen={()=>show(i)}/>
+          const half=Math.floor(team.length/2)
+          const offset=wrap(i-active+half)-half
+          return <div key={p.id} className="slot" data-step={offset} inert={!grid && offset===-half}>
+            <Card p={p} index={i} focusable={grid||offset===0} onOpen={()=>show(i)}/>
           </div>
         })}
       </div>
       {!grid && <nav aria-label="Carousel controls">
         <button className="round" aria-label="Previous card" onClick={()=>move(-1)}><ArrowLeft/></button>
+        <span className="sr-only" aria-live={running?"off":"polite"}>{team[active].name}, {active+1} of {team.length}</span>
         <div className="dots">
           {team.map((p,i)=><button key={p.id} onClick={()=>setActive(i)} aria-label={'Show '+p.name} aria-current={i===active}/>)}
         </div>

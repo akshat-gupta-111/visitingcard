@@ -180,3 +180,10 @@ dialog::backdrop{background:#010615cb;backdrop-filter:blur(15px)}
 .save .download:hover{background:#3082ff}
 @media(max-width:700px){.profile .portrait{margin-top:36px}.qr-toggle{width:40px;height:40px;right:73px}}
 @media(max-width:375px){.connect{gap:12px}.connect>*{font-size:12px}.save>*{font-size:12px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.orbit .dragging .slot{transition:none;transform:translateX(calc(var(--x) + 82% * var(--shift))) perspective(1100px) rotateY(calc(var(--tilt) - 16deg * var(--shift))) scale(calc(var(--scale) + var(--change) * .13))}
+.dragging,.dragging *{cursor:grabbing!important}
+.dragging .slot{--change:0}
+.dragging [data-step="0"]{--change:min(var(--shift),calc(-1 * var(--shift)))}
+.dragging [data-step="1"],.dragging [data-step="2"]{--change:calc(-1 * var(--shift))}
+.dragging [data-step="-1"],.dragging [data-step="-2"]{--change:var(--shift)}

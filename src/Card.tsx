@@ -11,10 +11,10 @@ function Social({type}: {type:'github'|'linkedin'}) {
   </svg>
 }
 
-function Links({p,labels=false}:{p:Person,labels?:boolean}) {
+function Links({p,labels=false,focusable=true}:{p:Person,labels?:boolean,focusable?:boolean}) {
   return <>{(['github','linkedin'] as const).map(type=>{
     const label = type==='github'?'GitHub':'LinkedIn'
-    return <a key={type} href={p[type]} aria-label={p.name+' on '+label} title={label} target="_blank" rel="noopener noreferrer"><Social type={type}/>{labels && label}</a>
+    return <a key={type} tabIndex={focusable?0:-1} href={p[type]} aria-label={p.name+' on '+label} title={label} target="_blank" rel="noopener noreferrer"><Social type={type}/>{labels && label}</a>
   })}</>
 }
 
@@ -25,7 +25,7 @@ export function Portrait({p}:{p:Person}){
   </div></div>
 }
 
-export function Card({p,index,onOpen}:{p:Person,index:number,onOpen:()=>void}){
+export function Card({p,index,onOpen,focusable=true}:{p:Person,index:number,onOpen:()=>void,focusable?:boolean}){
   return <article className="card">
     <div className="badge"><img src="/mark.webp" alt=""/><span>DD <i/> {number(index)}</span></div>
     <Portrait p={p}/>
@@ -34,8 +34,8 @@ export function Card({p,index,onOpen}:{p:Person,index:number,onOpen:()=>void}){
       <p>{p.title}</p>
     </div>
     <div className="actions">
-      <Links p={p}/>
-      <button className="open" onClick={onOpen} aria-label={'Open '+p.name+'’s card'}><ArrowUpRight/></button>
+      <Links p={p} focusable={focusable}/>
+      <button className="open" tabIndex={focusable?0:-1} onClick={onOpen} aria-label={'Open '+p.name+'’s card'}><ArrowUpRight/></button>
     </div>
   </article>
 }
