@@ -8,7 +8,9 @@
     "github": "https://github.com/akshat-gupta-111",
     "linkedin": "https://www.linkedin.com/in/akshat-developer/",
     "profile": "https://dakshdynamics.akshatcodes.me/team/akshat-gupta",
-    "title": "AI Agent Architect"
+    "title": "AI Agent Architect",
+    "phone": "",
+    "email": ""
   },
   {
     "name": "Anmol Sharma",
@@ -19,7 +21,9 @@
     "github": "https://github.com/AnmolSharma1711",
     "linkedin": "https://www.linkedin.com/in/anmol-sharma-26a67b324",
     "profile": "https://dakshdynamics.akshatcodes.me/team/anmol-sharma",
-    "title": "Autonomous Systems Engineer"
+    "title": "Autonomous Systems Engineer",
+    "phone": "",
+    "email": ""
   },
   {
     "name": "Keerti Yaduvanshi",
@@ -30,7 +34,9 @@
     "github": "https://github.com/Keerti-12",
     "linkedin": "https://www.linkedin.com/in/keerti-yaduvanshi-4813b9280/",
     "profile": "https://dakshdynamics.akshatcodes.me/team/keerti",
-    "title": "Full-Stack Engineer"
+    "title": "Full-Stack Engineer",
+    "phone": "",
+    "email": ""
   },
   {
     "name": "Kushal Soni",
@@ -41,7 +47,9 @@
     "github": "https://github.com/kushal-soni01",
     "linkedin": "https://linkedin.com/in/soni-kushal/",
     "profile": "https://dakshdynamics.akshatcodes.me/team/kushal-soni",
-    "title": "Robotics & Autonomy Engineer"
+    "title": "Robotics & Autonomy Engineer",
+    "phone": "",
+    "email": ""
   },
   {
     "name": "Madhav Garg",
@@ -52,7 +60,9 @@
     "github": "https://github.com/Madhav2005-Garg",
     "linkedin": "https://www.linkedin.com/in/madhav-garg-625402307/",
     "profile": "https://dakshdynamics.akshatcodes.me/team/madhav-garg",
-    "title": "ML Engineer"
+    "title": "ML Engineer",
+    "phone": "",
+    "email": ""
   },
   {
     "name": "Utkarsh Agrawal",
@@ -63,6 +73,8 @@
     "github": "https://github.com/Utkarsh45650",
     "linkedin": "https://www.linkedin.com/in/utkarsh-agrawal-508192326/",
     "profile": "https://dakshdynamics.akshatcodes.me/team/utkarsh-agrawal",
-    "title": "Robotics Engineer"
+    "title": "Robotics Engineer",
+    "phone": "",
+    "email": ""
   }
 ]

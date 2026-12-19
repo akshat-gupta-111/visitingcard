@@ -116,7 +116,7 @@ export default function Admin({ accessKey }: { accessKey: string }) {
       <label>
         {label}
         <input
-          required
+          required={!['phone', 'email', 'github', 'linkedin'].includes(key)}
           maxLength={maxLength}
           type={type}
           value={draft[key]}
@@ -193,6 +193,10 @@ export default function Admin({ accessKey }: { accessKey: string }) {
                 <div className="fields">
                   {field('name', 'Full name', 38)}
                   {field('title', 'Card title', 52)}
+                </div>
+                <div className="fields">
+                  {field('phone', 'Phone', 30, 'tel')}
+                  {field('email', 'Email', 180, 'email')}
                 </div>
                 {field('role', 'Full role', 180)}
                 <label>

@@ -49,8 +49,9 @@ async function read(): Promise<Snapshot> {
     }))
   if (!data) return { team: initial, version: 'initial' }
   if (data.statusCode !== 200) throw Error('Storage unavailable')
+  const saved = (await new Response(data.stream).json()) as Card[]
   return {
-    team: (await new Response(data.stream).json()) as Card[],
+    team: initial.map((base) => ({ ...base, ...saved.find((p) => p.id === base.id) })),
     version: storageTag(data.blob.etag),
   }
 }
@@ -84,13 +85,16 @@ function valid(input: unknown): Card | null {
     profile: 600,
     image: 200000,
     id: 32,
+    phone: 30,
+    email: 180,
   }
   const clean = {} as Card
   for (const k of Object.keys(limits) as (keyof Card)[]) {
+    const optional = ['phone', 'email', 'github', 'linkedin'].includes(k)
     const s = p[k]
     if (
       typeof s !== 'string' ||
-      !s.trim() ||
+      (!optional && !s.trim()) ||
       s.length > limits[k] ||
       (k !== 'bio' && /[\r\n\0]/.test(s))
     )
@@ -105,8 +109,12 @@ function valid(input: unknown): Card | null {
   )
     return null
   if (
-    !https(clean.github, 'github.com') ||
-    !https(clean.linkedin, 'linkedin.com') ||
+    (clean.phone &&
+      (!/^\+?[\d ()-]+$/.test(clean.phone) ||
+        !/^\d{7,15}$/.test(clean.phone.replace(/\D/g, '')))) ||
+    (clean.email && !/^[^\s@?#]+@[^\s@?#]+\.[^\s@?#]+$/.test(clean.email)) ||
+    (clean.github && !https(clean.github, 'github.com')) ||
+    (clean.linkedin && !https(clean.linkedin, 'linkedin.com')) ||
     !https(clean.profile)
   )
     return null

@@ -7,6 +7,8 @@ import {
   Globe,
   X,
   QrCode,
+  Mail,
+  Phone,
   ArrowLeft,
 } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
@@ -40,6 +42,7 @@ function Links({
   return (
     <>
       {(['github', 'linkedin'] as const).map((type) => {
+        if (!p[type]) return null
         const label = type === 'github' ? 'GitHub' : 'LinkedIn'
         return (
           <a
@@ -83,6 +86,27 @@ export function Portrait({ p }: { p: Person }) {
   )
 }
 
+function Contacts({ p, focusable = true }: { p: Person; focusable?: boolean }) {
+  return (
+    <div className="contacts">
+      {p.phone && (
+        <a tabIndex={focusable ? 0 : -1} href={'tel:' + p.phone.replace(/[^+\d]/g, '')}>
+          <Phone />
+          {p.phone}
+        </a>
+      )}
+      {p.email && (
+        <a
+          tabIndex={focusable ? 0 : -1}
+          href={'mailto:' + encodeURIComponent(p.email).replace('%40', '@')}
+        >
+          <Mail />
+          {p.email}
+        </a>
+      )}
+    </div>
+  )
+}
 export function Card({
   p,
   index,
@@ -163,8 +187,10 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
     'ORG:Daksh Dynamics',
     'TITLE:' + escapeField(p.title),
     'URL:' + p.profile,
-    'X-SOCIALPROFILE;TYPE=linkedin:' + p.linkedin,
-    'X-SOCIALPROFILE;TYPE=github:' + p.github,
+    ...(p.phone ? ['TEL;TYPE=CELL:' + p.phone.replace(/[^+\d]/g, '')] : []),
+    ...(p.email ? ['EMAIL;TYPE=INTERNET:' + escapeField(p.email)] : []),
+    ...(p.linkedin ? ['X-SOCIALPROFILE;TYPE=linkedin:' + p.linkedin] : []),
+    ...(p.github ? ['X-SOCIALPROFILE;TYPE=github:' + p.github] : []),
     'END:VCARD',
     '',
   ]
@@ -216,6 +242,7 @@ export function Profile({ p, close }: { p: Person; close: () => void }) {
         ) : (
           <>
             <div className="full-role">{p.role}</div>
+            <Contacts p={p} />
             <p className="bio">{p.bio}</p>
             <div className="connect">
               <Links p={p} labels />

@@ -883,3 +883,25 @@ dialog::backdrop {
 .dragging [data-step='-2'] {
   --change: var(--shift);
 }
+.contacts {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.contacts svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #69abff;
+}
+.contacts a:hover {
+  text-decoration: underline;
+}
