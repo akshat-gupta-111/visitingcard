@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Globe, LayoutGrid, Orbit, Pause, Play, X } from 'lucide-react'
+import Sky from './Sky'
 import team from './team.json'
 import './style.css'
 
@@ -126,6 +127,7 @@ function Directory(){
     if (Math.abs(dx)>34){dragged.current=true; move(dx<0?1:-1)}
   }
   return <>
+    <Sky/>
     <header>
       <a href="/" className="brand"><img src="/mark.webp" alt=""/>Daksh Dynamics</a>
       <div className="modes">
@@ -139,10 +141,10 @@ function Directory(){
         <h1>Meet the <em>team</em></h1>
         <p>Select a card to explore a profile</p>
       </div>
-      <div className="stage" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>setHeld(false)}
+      <div className="stage" aria-label="Team cards" role="region" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>setHeld(false)}
         onClickCapture={e=>{if(dragged.current && e.detail){e.preventDefault();e.stopPropagation();dragged.current=false}}}
         onDragStart={e=>e.preventDefault()}>
-        {!grid && <div className="rings" aria-hidden><i/><i/><i/></div>}
+        {!grid && <div className="rings" aria-hidden><i/><i/><i/><b/><b/><b/><b/></div>}
         {team.map((p,i)=>{
           const offset=wrap(i-active+3)-3
           return <div key={p.id} className="slot" data-step={offset} inert={!grid && offset===-3}>
