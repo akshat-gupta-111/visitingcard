@@ -2,6 +2,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/team-pdf.py": {
+      "excludeFiles": "{node_modules/**,dist/**,tests/**,src/**,public/preview.jpg}"
+    }
+  },
   "rewrites": [
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/card/:id", "destination": "/index.html" }
