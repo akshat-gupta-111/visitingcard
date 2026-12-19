@@ -11,7 +11,7 @@ import {
   QrCode,
 } from 'lucide-react'
 import { Card, Profile } from './Card'
-import { useOrbit } from './useOrbit'
+import { useOrbit, track } from './useOrbit'
 import initial from './team.json'
 import { directory } from './directory'
 import './style.css'
@@ -170,11 +170,22 @@ function Directory() {
         >
           {!grid && (
             <div className="track" aria-hidden="true">
-              <svg viewBox="0 0 1000 500" preserveAspectRatio="none">
-                <ellipse cx="500" cy="250" rx="474" ry="240" strokeDasharray="7 9" />
+              <svg className="wide-lane" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <path className="dash" d={track} strokeDasharray="7 9" />
+                <path d={track} transform="translate(-15 -25) scale(1.03 1.04)" />
+                <path d={track} transform="translate(15 25) scale(.97 .96)" />
+              </svg>
+              <svg className="small-lane" viewBox="0 0 1000 500" preserveAspectRatio="none">
+                <ellipse
+                  className="dash"
+                  cx="500"
+                  cy="250"
+                  rx="474"
+                  ry="240"
+                  strokeDasharray="7 9"
+                />
                 <ellipse cx="500" cy="250" rx="496" ry="250" />
                 <ellipse cx="500" cy="250" rx="452" ry="230" />
-                <path d="M165 410l-22-1 7-17m695 15 22-1-7-17" />
               </svg>
             </div>
           )}

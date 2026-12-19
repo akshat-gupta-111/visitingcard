@@ -66,3 +66,17 @@ test('saving requires an authenticated session and login requires an editor key'
   assert.equal((await post(save, cookie)).status, 503)
   assert.match((await post({ action: 'logout' }, cookie)).headers.get('set-cookie'), /Max-Age=0/)
 })
+
+test('contact fields reject invalid numbers and mail links and the robot can have blank contacts', async () => {
+  const auth = await post({ ...login, key: process.env.EDITOR_KEY })
+  const cookie = auth.headers.get('set-cookie').split(';')[0]
+  const validate = async (card) =>
+    (await post({ action: 'save', card, version: 'initial' }, cookie)).status
+  const example = { ...roster[0], email: 'test@example.org', phone: '+1 202 555 0100' }
+  assert.equal(await validate({ ...example, email: 'invalid' }), 400)
+  assert.equal(await validate({ ...example, phone: 'phone:123' }), 400)
+  assert.equal(await validate({ ...example, phone: '+1 202 555 0100\nNOTE:other' }), 400)
+  // Valid input reaches the disconnected test store.
+  assert.equal(await validate(example), 503)
+  assert.equal(await validate(roster.find((person) => person.id === 'dhruv')), 503)
+})

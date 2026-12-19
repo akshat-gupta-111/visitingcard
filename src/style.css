@@ -193,8 +193,7 @@ h1 em svg {
 }
 .track {
   position: absolute;
-  inset: auto 6.6% -1.5%;
-  height: 75%;
+  inset: 0;
   pointer-events: none;
 }
 .track svg {
@@ -203,17 +202,31 @@ h1 em svg {
   fill: none;
   stroke: #2576dc45;
 }
+.track path,
 .track ellipse {
   vector-effect: non-scaling-stroke;
 }
-.track ellipse:first-child {
+.track .dash {
   stroke: #2c77d58c;
   stroke-width: 1.8;
 }
-.track path {
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke: #216deba1;
+.track .small-lane {
+  display: none;
+}
+.track .wide-lane {
+  overflow: visible;
+}
+@media (max-width: 739px), (min-width: 740px) and (max-width: 989px) and (orientation: portrait) {
+  .track .small-lane {
+    display: block;
+  }
+  .track .wide-lane {
+    display: none;
+  }
+  .track {
+    inset: auto -18% -1%;
+    height: 74%;
+  }
 }
 .grid {
   display: flex;
@@ -329,7 +342,7 @@ h2 {
   left: 6.4cqw;
   top: 30.4cqw;
   max-width: 61cqw;
-  font-size: 3.12cqw;
+  font-size: 3.27cqw;
   line-height: 1.6;
   letter-spacing: -0.02em;
   font-weight: 480;
@@ -524,7 +537,7 @@ h2 {
   transform-origin: center top;
 }
 .walking .leg-r {
-  animation-delay: -0.18s;
+  animation-name: stride-right;
 }
 .walking .card,
 .walking .carrier {
@@ -544,10 +557,19 @@ h2 {
 @keyframes stride {
   0%,
   100% {
-    transform: rotate(-22deg);
+    transform: rotate(22deg);
   }
   50% {
-    transform: rotate(27deg) translateY(-4px);
+    transform: rotate(-5deg) translateY(-4px);
+  }
+}
+@keyframes stride-right {
+  0%,
+  100% {
+    transform: rotate(2deg) translateY(-4px);
+  }
+  50% {
+    transform: rotate(24deg);
   }
 }
 @keyframes step {
@@ -798,10 +820,19 @@ dialog::backdrop {
 }
 @media (min-width: 740px) and (max-width: 1060px) {
   :root {
-    --stage: min(52svh, 55vw);
+    --stage: min(55svh, 55vw);
   }
   .orbit .stage {
     margin-top: 4svh;
+  }
+}
+@media (min-width: 740px) and (max-width: 989px) and (orientation: portrait) {
+  :root {
+    --stage: min(65svh, 98vw);
+    --size: calc(var(--stage) * 0.64);
+  }
+  .orbit .stage {
+    margin-top: 0;
   }
 }
 @media (max-width: 739px) {
@@ -809,7 +840,7 @@ dialog::backdrop {
     --head: 76px;
     --intro: clamp(82px, 13svh, 134px);
     --stage: min(135vw, 60svh);
-    --size: min(87vw, calc(var(--stage) * 0.64));
+    --size: min(89vw, calc(var(--stage) * 0.655));
   }
   header {
     gap: 13px;
@@ -841,10 +872,7 @@ dialog::backdrop {
   h1 {
     font-size: clamp(37px, 10.3vw, 55px);
   }
-  .track {
-    inset: auto -18% -1%;
-    height: 74%;
-  }
+
   .orbit .stage {
     margin-top: 1svh;
   }

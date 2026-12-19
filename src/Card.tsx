@@ -88,6 +88,7 @@ export function Portrait({ p }: { p: Person }) {
 }
 
 function Contacts({ p, focusable = true }: { p: Person; focusable?: boolean }) {
+  if (!p.phone && !p.email) return null
   return (
     <div className="contacts">
       {p.phone && (
@@ -266,7 +267,7 @@ export function Profile({
             <QRCodeCanvas
               ref={canvas}
               value={url}
-              size={580}
+              size={website ? 1184 : 740}
               marginSize={4}
               level="M"
               fgColor="#08172e"

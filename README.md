@@ -2,7 +2,9 @@
 
 [Open the team directory](https://daksh-orbit.vercel.app) · [View the original team page](https://dakshdynamics.akshatcodes.me/team)
 
-Six digital visiting cards for the Daksh Dynamics engineering team. Swipe, drag or press the arrow keys to rotate the deck. Switch to Grid for all six cards at once. Each profile has a stable link, a downloadable QR code, a vCard, and links to GitHub, LinkedIn and the full profile.
+Six engineers and Dhruv, the team robot, carry paper visiting cards around an illustrated track. Swipe, drag or use the arrow keys to rotate the cards. Choose Grid to see every member in a stationary layout. Reduced motion preferences switch off automatic rotation.
+
+**Team QR** opens a downloadable QR for [the directory](https://orbit.akshatcodes.me/). Click any card for a personal QR, a contact download and profile links. The six engineers have phone and email shortcuts. Dhruv links to [Dhruv OS](https://dhruv.akshatcodes.me/).
 
 ![Daksh Orbit team directory](public/preview.jpg)
 
@@ -25,7 +27,7 @@ Use the private admin shortcut provided to the site owner. Sign in, select a per
 
 ## Deployment
 
-The production branch is `main`. Vercel builds the Vite site and serves the Node.js function in `api/cards.ts`. The imported roster and optimized images are stored in `src/team.json` and `public/team`. Once the first edit is saved, the stored roster takes precedence over the bundled data.
+The production branch is `main`. Vercel builds the Vite site and serves the Node.js function in `api/cards.ts`. The imported roster and optimized images are stored in `src/team.json` and `public/team`. The API merges saved details into the bundled roster by stable ID. The public site and contact files show the phone numbers and emails saved by the editor. Their values are kept out of the source tree.
 
 A new deployment needs a private Vercel Blob store and four server environment variables.
 
