@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Akshat Gupta",
+    "image": "/team/akshat.webp",
+    "id": "akshat",
+    "role": "AI Agent Architect | Full-Stack Builder | LLM Researcher",
+    "bio": "Driven by curiosity and a passion for innovation, I’m building a strong foundation in Artificial Intelligence, Machine Learning, and IoT.",
+    "github": "https://github.com/akshat-gupta-111",
+    "linkedin": "https://www.linkedin.com/in/akshat-developer/",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/akshat-gupta",
+    "title": "AI Agent Architect"
+  },
+  {
+    "name": "Anmol Sharma",
+    "image": "/team/anmol.webp",
+    "id": "anmol",
+    "role": "Autonomous Systems | LLMs | AI-Solutions",
+    "bio": "Curious by Nature, Thriving on Change, I am developing a strong foundation in Robotics, AI-IoT and Large Language Models.\nI am certified in Microsoft Azure Cloud and AI.",
+    "github": "https://github.com/AnmolSharma1711",
+    "linkedin": "https://www.linkedin.com/in/anmol-sharma-26a67b324",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/anmol-sharma",
+    "title": "Autonomous Systems Engineer"
+  },
+  {
+    "name": "Keerti Yaduvanshi",
+    "image": "/team/keerti.webp",
+    "id": "keerti",
+    "role": "Full-Stack Engineer | AI-IoT Builder | Systems & UI Designer",
+    "bio": "Building smart systems where software meets the physical world. I work across Full-Stack Development, AI/ML, IoT, and UI/UX — designing and engineering solutions that connect intelligent software with real-world devices. From web platforms to AI-powered hardware, I enjoy turning ideas into functional, user-focused systems.",
+    "github": "https://github.com/Keerti-12",
+    "linkedin": "https://www.linkedin.com/in/keerti-yaduvanshi-4813b9280/",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/keerti",
+    "title": "Full-Stack Engineer"
+  },
+  {
+    "name": "Kushal Soni",
+    "image": "/team/kushal.webp",
+    "id": "kushal",
+    "role": "AI Driven System Engineer | Robotics & Autonomy Engineer | AI Research Engineer",
+    "bio": "Driven by the world's hardest problems — where environments are too dangerous for humans and too complex for conventional machines. I'm building at the intersection of LLM orchestration, multi-agent pipelines, and physical autonomous systems — turning research into real hardware that thinks, adapts, and ships. From fine-tuning language models to robots that navigate where humans can't — research, hardware, and code, whatever the problem demands.",
+    "github": "https://github.com/kushal-soni01",
+    "linkedin": "https://linkedin.com/in/soni-kushal/",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/kushal-soni",
+    "title": "Robotics & Autonomy Engineer"
+  },
+  {
+    "name": "Madhav Garg",
+    "image": "/team/madhav.webp",
+    "id": "madhav",
+    "role": "ML Engineer | Backend Developer | LLMs",
+    "bio": "A Python-focused ML Engineer and Backend Developer specializing in cloud infrastructure and LLM integration.",
+    "github": "https://github.com/Madhav2005-Garg",
+    "linkedin": "https://www.linkedin.com/in/madhav-garg-625402307/",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/madhav-garg",
+    "title": "ML Engineer"
+  },
+  {
+    "name": "Utkarsh Agrawal",
+    "image": "/team/utkarsh.webp",
+    "id": "utkarsh",
+    "role": "Robotics & Autonomous Systems Engineer | Autonomous Systems | Robotics Simulation Engineer",
+    "bio": "Building intelligent autonomous systems at the intersection of Robotics, AI, and IoT. I work on quadruped robots, simulation, reinforcement learning, computer vision, and intelligent embedded systems—turning ideas into real-world machines.",
+    "github": "https://github.com/Utkarsh45650",
+    "linkedin": "https://www.linkedin.com/in/utkarsh-agrawal-508192326/",
+    "profile": "https://dakshdynamics.akshatcodes.me/team/utkarsh-agrawal",
+    "title": "Robotics Engineer"
+  }
+]
