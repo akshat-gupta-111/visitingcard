@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -238,6 +239,20 @@ function Directory() {
               </button>
             </nav>
           )}
+          <div className="export">
+            <a
+              className="team-download"
+              href="/api/team-pdf"
+              download="Daksh-Dynamics-Team.pdf"
+              type="application/pdf"
+              aria-label="Download team details"
+              title="Download all visiting cards as one PDF"
+            >
+              <ArrowDownToLine size={17} aria-hidden="true" />
+              Download team details
+              <span>PDF</span>
+            </a>
+          </div>
         </div>
       </main>
       {qr && <Profile p={team[0]} website close={() => setQr(false)} />}

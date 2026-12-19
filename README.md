@@ -8,11 +8,16 @@ Six engineers and Dhruv, the team robot, carry paper visiting cards around an il
 
 ![Daksh Orbit team directory](public/preview.jpg)
 
+**[Download team details](https://orbit.akshatcodes.me/api/team-pdf)** saves one bookmarked PDF with the current public roster. Each page includes a visiting card, biography, clickable links and a personal QR code. The PDF includes bundled portraits and uploaded photos. For external photo URLs it shows initials so the server never requests an arbitrary address.
+
 ## Run locally
 
-Use Node.js 24 and npm.
+Use Node.js 24 and npm. For PDF downloads, activate a Python 3.12 environment and install the renderer dependencies before starting Vite.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 npm ci
 npm run dev
 ```
@@ -27,7 +32,7 @@ Use the private admin shortcut provided to the site owner. Sign in, select a per
 
 ## Deployment
 
-The production branch is `main`. Vercel builds the Vite site and serves the Node.js function in `api/cards.ts`. The imported roster and optimized images are stored in `src/team.json` and `public/team`. The API merges saved details into the bundled roster by stable ID. The public site and contact files show the phone numbers and emails saved by the editor. Their values are kept out of the source tree.
+The production branch is `main`. Vercel builds the Vite site and serves the Node.js function in `api/cards.ts`. The Python function in `api/team-pdf.py` reads the public directory from `https://orbit.akshatcodes.me/api/cards` for each download. Set `SITE` in that module if you move the directory to a different domain. Vite development uses the same local roster as the screen. The imported roster and optimized images are stored in `src/team.json` and `public/team`. The API merges saved details into the bundled roster by stable ID. The public site and contact files show the phone numbers and emails saved by the editor. Their values are kept out of the source tree.
 
 A new deployment needs a private Vercel Blob store and four server environment variables.
 

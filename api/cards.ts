@@ -39,7 +39,7 @@ function setSession(res: ServerResponse, active: boolean) {
 // The CDN can prefix the same ETag with W/ when serving a compressed response.
 // Read the uncompressed representation and pass the storage validator to ifMatch.
 const storageTag = (tag: string) => tag.replace(/^W\//, '')
-async function read(): Promise<Snapshot> {
+export async function read(): Promise<Snapshot> {
   const data =
     BLOB_READ_WRITE_TOKEN &&
     (await get(file, {
