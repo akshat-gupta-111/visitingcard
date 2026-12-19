@@ -172,3 +172,11 @@ dialog::backdrop{background:#010615cb;backdrop-filter:blur(15px)}
 .card:has(.compact) .portrait{width:42cqw}
 .profile{overflow-wrap:anywhere}
 .bio{white-space:pre-line}
+.qr-toggle{position:absolute;top:24px;right:69px;width:36px;height:36px;z-index:2}
+.qr{width:min(75%,240px);margin:48px auto 22px}
+.qr canvas{display:block;border-radius:14px}
+.scan{color:#acccff;font-size:15px;margin:6px 0 24px}
+.save .download{background:#176ff4;border-color:#3888fc}
+.save .download:hover{background:#3082ff}
+@media(max-width:700px){.profile .portrait{margin-top:36px}.qr-toggle{width:40px;height:40px;right:73px}}
+@media(max-width:375px){.connect{gap:12px}.connect>*{font-size:12px}.save>*{font-size:12px}}

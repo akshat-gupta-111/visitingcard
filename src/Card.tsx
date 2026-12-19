@@ -1,5 +1,6 @@
 import {useRef, useEffect, useState} from 'react'
-import { ArrowUpRight, ArrowDownToLine, Check, Copy, Globe, X } from 'lucide-react'
+import { ArrowUpRight, ArrowDownToLine, Check, Copy, Globe, X, QrCode, ArrowLeft } from 'lucide-react'
+import {QRCodeCanvas} from 'qrcode.react'
 import type {Person} from './directory'
 const number = (i:number) => String(i + 1).padStart(2,'0')
 
@@ -42,6 +43,16 @@ export function Card({p,index,onOpen}:{p:Person,index:number,onOpen:()=>void}){
 export function Profile({p,close}:{p:Person, close:()=>void}){
   const ref = useRef<HTMLDialogElement>(null)
   const [copied,setCopied]=useState(false)
+  const [qr,setQr]=useState(false)
+  const canvas=useRef<HTMLCanvasElement>(null)
+  const url=location.origin+'/card/'+p.id
+  function downloadQr(){
+    if(!canvas.current)return
+    const link=document.createElement('a')
+    link.href=canvas.current.toDataURL('image/png')
+    link.download=p.name+' - Daksh Orbit.png'
+    link.click()
+  }
   useEffect(()=>{
     const dialog=ref.current!
     dialog.showModal()
@@ -49,22 +60,24 @@ export function Profile({p,close}:{p:Person, close:()=>void}){
     return ()=>{dialog.close();document.body.style.overflow=''}
   },[])
   async function copy(){
-    try{await navigator.clipboard.writeText(location.origin+'/card/'+p.id); setCopied(true); setTimeout(()=>setCopied(false),2200)}
-    catch {window.prompt('Copy this card link',location.origin+'/card/'+p.id)}
+    try{await navigator.clipboard.writeText(url); setCopied(true); setTimeout(()=>setCopied(false),2200)}
+    catch {window.prompt('Copy this card link',url)}
   }
   const escapeField=(s:string)=>s.replace(/[\\,;]/g,'\\$&')
   const names=p.name.trim().split(/\s+/)
   const fields=['BEGIN:VCARD','VERSION:3.0','FN:'+escapeField(p.name),'N:'+escapeField(names.slice(1).join(' '))+';'+escapeField(names[0])+';;;','ORG:Daksh Dynamics','TITLE:'+escapeField(p.title),'URL:'+p.profile,'X-SOCIALPROFILE;TYPE=linkedin:'+p.linkedin,'X-SOCIALPROFILE;TYPE=github:'+p.github,'END:VCARD','']
-  return <dialog ref={ref} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="profile-title">
+  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(qr)setQr(false);else close()}} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="profile-title">
     <section className="profile">
       <button className="round close" onClick={close} aria-label="Close profile"><X size={18}/></button>
+      <button className="qr-toggle round" aria-label={qr?'Back to profile':'Show QR code'} title={qr?'Back to profile':'Show QR code'} onClick={()=>setQr(!qr)}>{qr?<ArrowLeft size={18}/>:<QrCode size={18}/>}</button>
       <img className="profile-mark" src="/mark.webp" alt="Daksh Dynamics"/>
-      <Portrait p={p}/>
+      {qr?<div className="qr"><QRCodeCanvas ref={canvas} value={url} size={580} marginSize={4} level="M" fgColor="#08172e" title={'QR code for '+p.name} style={{width:'100%',height:'auto'}}/></div>:<Portrait p={p}/>}
       <h2 id="profile-title">{p.name}</h2>
+      {qr?<p className="scan">Scan to open this card</p>:<>
       <div className="full-role">{p.role}</div>
       <p className="bio">{p.bio}</p>
-      <div className="connect"><Links p={p} labels/><a href={p.profile} target="_blank" rel="noopener noreferrer"><Globe size={18}/>Profile</a></div>
-      <div className="save"><a href={'data:text/vcard;charset=utf-8,'+encodeURIComponent(fields.join('\r\n'))} download={p.name+'.vcf'}><ArrowDownToLine size={17}/>Save contact</a>
+      <div className="connect"><Links p={p} labels/><a href={p.profile} target="_blank" rel="noopener noreferrer"><Globe size={18}/>Profile</a></div></>}
+      <div className="save">{qr?<button className="download" onClick={downloadQr}><ArrowDownToLine size={17}/>Save QR</button>:<a href={'data:text/vcard;charset=utf-8,'+encodeURIComponent(fields.join('\r\n'))} download={p.name+'.vcf'}><ArrowDownToLine size={17}/>Save contact</a>}
         <button onClick={copy}>{copied?<Check size={17}/>:<Copy size={17}/>}{copied?'Copied':'Copy link'}</button>
       </div>
     </section>
