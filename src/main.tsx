@@ -241,7 +241,7 @@ function Directory() {
         </div>
       </main>
       {qr && <Profile p={team[0]} website close={() => setQr(false)} />}
-      {open >= 0 && <Profile p={team[open]} close={close} />}
+      {open >= 0 && <Profile index={open} p={team[open]} close={close} />}
     </>
   )
 }

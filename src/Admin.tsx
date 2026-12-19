@@ -280,7 +280,7 @@ export default function Admin({ accessKey }: { accessKey: string }) {
           </div>
         </div>
       )}
-      {preview && <Profile p={draft} close={() => setPreview(false)} />}
+      {preview && <Profile index={idx} p={draft} close={() => setPreview(false)} />}
     </main>
   )
 }

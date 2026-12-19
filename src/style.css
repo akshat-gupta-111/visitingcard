@@ -710,8 +710,7 @@ dialog::backdrop {
   }
 }
 .profile-mark,
-.close,
-.qr-toggle {
+.close {
   position: absolute;
   top: 20px;
   width: 38px;
@@ -720,20 +719,10 @@ dialog::backdrop {
 .close {
   right: 20px;
 }
-.qr-toggle {
-  right: 66px;
-}
+
 .profile-mark {
   left: 20px;
   object-fit: contain;
-}
-.profile .portrait {
-  width: 114px;
-  margin: 12px auto 16px;
-  box-shadow:
-    0 0 0 4px white,
-    0 0 0 5px #b8cfea;
-  border-radius: 50%;
 }
 .profile h2 {
   font-size: 29px;
@@ -745,19 +734,6 @@ dialog::backdrop {
   color: #1955b4;
   text-wrap: balance;
   margin: 8px auto 17px;
-}
-.profile .contacts {
-  position: static;
-  max-width: none;
-  font-size: 14px;
-  display: grid;
-  gap: 9px;
-  justify-content: center;
-  margin: 18px auto;
-  letter-spacing: 0;
-}
-.profile .contacts a {
-  gap: 10px;
 }
 .bio {
   color: #405370;
@@ -923,9 +899,7 @@ dialog::backdrop {
   .profile {
     padding: 22px 18px;
   }
-  .profile .portrait {
-    margin-top: 30px;
-  }
+
   .connect {
     gap: 16px;
   }
@@ -956,6 +930,334 @@ dialog::backdrop {
     gap: 10px;
   }
 }
+/* The open card uses the same paper and printing as the carousel. */
+.card-dialog {
+  width: min(100%, 740px);
+  padding: 58px 34px 28px;
+}
+.card-dialog::backdrop {
+  background: rgba(9, 33, 72, 0.45);
+  backdrop-filter: blur(10px);
+}
+.expanded {
+  position: relative;
+  animation: appear 0.34s cubic-bezier(0.2, 0.7, 0.22, 1) both;
+}
+.expanded .close {
+  top: -54px;
+  right: 0;
+  color: #142f57;
+  border: none;
+  background: #ffffffeb;
+}
+.expanded .close:hover {
+  background: white;
+  transform: rotate(6deg);
+}
+.paper-frame {
+  container-type: inline-size;
+  perspective: 1500px;
+  position: relative;
+}
+.turn {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.24, 0.66, 0.25, 1);
+}
+.turn.reversed {
+  transform: rotateY(180deg);
+}
+.face {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  min-width: 0;
+}
+.face[inert] {
+  pointer-events: none;
+  height: 57cqw;
+}
+.face.reverse {
+  transform: rotateY(180deg);
+}
+.expanded .card {
+  box-shadow:
+    0 0.25cqw 0.05cqw #bbc6d4,
+    0 0.49cqw 0.06cqw #fff,
+    0 0.68cqw 0.03cqw #bbc3cb,
+    0 1.4cqw 1.9cqw -0.7cqw #0c20413b,
+    0 3cqw 6cqw -1.5cqw #0c1d3a47;
+}
+.expanded .flip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  position: absolute;
+  right: 4.8cqw;
+  top: 3.9cqw;
+  padding: 0.95cqw 1.65cqw;
+  color: #1852b9;
+  font-size: max(12px, 2.15cqw);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  border-radius: 5cqw;
+  border: 1px solid #2865bb35;
+  background: #f6f9ffb0;
+  transform: translateZ(1px);
+}
+.flip svg {
+  width: max(15px, 2.65cqw);
+  height: auto;
+}
+.expanded .flip:hover {
+  background: #daeaff;
+}
+.expanded .contacts {
+  font-size: 3.02cqw;
+  line-height: 1.74;
+  top: 30cqw;
+}
+.expanded .contacts a {
+  gap: 1.75cqw;
+}
+.expanded .contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.expanded .social-row {
+  gap: 3cqw;
+  padding-bottom: 5.4cqw;
+}
+.expanded .social-row a {
+  font-size: 2.38cqw;
+  gap: 1cqw;
+}
+.expanded .social-row svg {
+  width: 3.25cqw;
+  height: 3.25cqw;
+}
+.expanded .save {
+  margin: 30px auto 0;
+  position: relative;
+}
+.expanded .save > * {
+  background: white;
+  color: var(--ink);
+  border-radius: 32px;
+  border: 0;
+  flex: 0 0 auto;
+  min-width: 135px;
+  padding: 0 21px;
+  box-shadow: 0 3px 12px #0f265927;
+}
+.expanded .save a,
+.expanded .save .download {
+  background: #1059de;
+  color: white;
+  order: -1;
+  min-width: 162px;
+}
+.expanded .save .qr-toggle {
+  order: 1;
+}
+.expanded .save > *:hover {
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px #112f5d40;
+}
+.expanded .save button[aria-pressed='true'] {
+  background: #ebf4ff;
+}
+.expanded .about-card {
+  height: auto;
+  min-height: 57cqw;
+  padding: 13.8cqw 6.4cqw 12cqw;
+  overflow-wrap: anywhere;
+}
+.expanded .about-card h2 {
+  font-size: max(21px, 4.7cqw);
+}
+.about-card .full-role {
+  line-height: 1.45;
+  font-size: max(14px, 2.6cqw);
+  margin: 0.8cqw 0 2cqw;
+  text-wrap: pretty;
+}
+.about-card .bio {
+  font-size: max(14px, 2.52cqw);
+  letter-spacing: -0.01em;
+  line-height: 1.58;
+  color: #2a415e;
+}
+.about-card .print {
+  transform: translate(13cqw, 8cqw);
+}
+.about-card .serial {
+  bottom: 2.6cqw;
+  right: 3cqw;
+}
+@media (min-width: 441px) {
+  .face:not(.reverse) .print {
+    transform: translateX(8.5cqw);
+  }
+}
+.expanded .social-row a {
+  min-height: 26px;
+}
+.expanded .social-row a:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.expanded .social-row a:hover {
+  transform: translateY(-1px);
+}
+.expanded .social-row a:focus-visible {
+  outline-offset: 1px;
+}
+.expanded .flip:before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+@media (max-width: 440px) {
+  .expanded [data-robot='true'] .social-row a {
+    font-size: 3.35cqw;
+    gap: 1.3cqw;
+  }
+}
+.personal-qr .qr {
+  position: absolute;
+  right: 5cqw;
+  top: 13cqw;
+  margin: 0;
+  width: 38cqw;
+  box-shadow:
+    0 0 0 1px #ddecff,
+    0 3px 12px #1e427d1c;
+  border-radius: 8px;
+}
+.qr-owner {
+  position: absolute;
+  top: 21cqw;
+  left: 6.4cqw;
+  width: 47cqw;
+  overflow-wrap: anywhere;
+}
+.qr-owner h2 {
+  font-size: 5cqw;
+}
+.qr-owner p {
+  color: #1356c9;
+  font-size: 2.7cqw;
+  font-weight: 520;
+  margin-top: 1cqw;
+}
+.qr-owner span {
+  display: block;
+  font-size: 2.55cqw;
+  margin-top: 5cqw;
+}
+.expanded .personal-qr .serial {
+  display: none;
+}
+@media (max-width: 620px) {
+  .card-dialog {
+    padding: 60px 14px 24px;
+  }
+  .expanded .save {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .expanded .save > * {
+    font-size: 13px;
+    min-width: 0 !important;
+    gap: 6px;
+    padding: 0 14px;
+  }
+  .expanded .flip {
+    right: 4cqw;
+    top: 3.4cqw;
+    padding: 1cqw 2cqw;
+  }
+  .expanded .contacts {
+    font-size: 3.4cqw;
+    line-height: 1.85;
+  }
+  .expanded .social-row {
+    gap: 2.6cqw;
+  }
+  .expanded .social-row a {
+    font-size: 2.6cqw;
+  }
+  .expanded .social-row svg {
+    width: 3.5cqw;
+    height: 3.5cqw;
+  }
+  .expanded .about-card {
+    padding-top: 16cqw;
+  }
+  .about-card .full-role {
+    margin: 2cqw 0 3cqw;
+  }
+}
+@media (max-width: 440px) {
+  .expanded .save > * {
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .expanded .save svg {
+    width: 15px;
+  }
+  .expanded .social-row a {
+    font-size: 0;
+    gap: 0;
+  }
+  .expanded .social-row svg {
+    width: 5.3cqw;
+    height: 5.3cqw;
+  }
+  .expanded .social-row {
+    gap: 5cqw;
+    padding-bottom: 4.8cqw;
+  }
+  .expanded .card {
+    height: 61cqw;
+  }
+  .expanded .about-card {
+    height: auto;
+  }
+  .expanded .contacts {
+    font-size: 3.58cqw;
+    top: 31.3cqw;
+  }
+  .expanded .caption p {
+    font-size: 3.85cqw;
+  }
+  .expanded .personal-qr .qr {
+    width: 42cqw;
+    top: 15cqw;
+    right: 4cqw;
+  }
+  .qr-owner h2 {
+    font-size: 5.55cqw;
+  }
+  .qr-owner p,
+  .qr-owner span {
+    font-size: 3.15cqw;
+  }
+}
+@media (max-width: 360px) {
+  .expanded .save > * {
+    padding: 0 7px;
+  }
+  .expanded .save {
+    gap: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
