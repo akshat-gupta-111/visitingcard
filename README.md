@@ -26,7 +26,7 @@ The directory works with the bundled roster without credentials. Run `npm test` 
 
 ## Editing cards
 
-Use the private admin shortcut provided to the site owner. Sign in, select a person and edit their details. Click the preview to inspect the expanded card. Portraits can use a public HTTPS URL or an uploaded JPEG, PNG or WebP. Square crops work best.
+Open the [card admin](https://orbit.akshatcodes.me/admin), sign in with your username and password, then select a team member to edit. Click the preview to inspect the expanded card. Portraits can use a public HTTPS URL or an uploaded JPEG, PNG or WebP. Square crops work best.
 
 **Save changes** publishes the selected card to private Vercel Blob storage. The site reads the latest data on load and when its tab regains focus. If another tab publishes first, reload before reapplying your changes. Changes survive redeploys.
 
@@ -34,15 +34,14 @@ Use the private admin shortcut provided to the site owner. Sign in, select a per
 
 The production branch is `main`. Vercel builds the Vite site and serves the Node.js function in `api/cards.ts`. The Python function in `api/team-pdf.py` reads the public directory from `https://orbit.akshatcodes.me/api/cards` for each download. Set `SITE` in that module if you move the directory to a different domain. Vite development uses the same local roster as the screen. The imported roster and optimized images are stored in `src/team.json` and `public/team`. The API merges saved details into the bundled roster by stable ID. The public site and contact files show the phone numbers and emails saved by the editor. Their values are kept out of the source tree.
 
-A new deployment needs a private Vercel Blob store and four server environment variables.
+A new deployment needs a private Vercel Blob store and three server environment variables.
 
 | Variable | Purpose |
 | --- | --- |
 | `BLOB_READ_WRITE_TOKEN` | Supplied by the connected private Blob store |
 | `ADMIN_PASSWORD` | Password for the admin user |
-| `EDITOR_KEY` | Random private key for the sign-in shortcut |
 | `SESSION_SECRET` | Independent random key for signing session cookies |
 
-Generate each key separately with `openssl rand -hex 32`. Keep all credentials and the private shortcut outside Git. Use a separate development store and a gitignored `.env.local` for local editor testing. The editor requires HTTPS or localhost for its secure session cookie.
+Use a unique password and generate the session secret with `openssl rand -hex 32`. Keep credentials outside Git. Use a separate development store and a gitignored `.env.local` for local editor testing. The editor requires HTTPS or localhost for its secure session cookie.
 
-The owner shortcut opens `/admin` with the editor key in the URL fragment named `key`. The site removes the fragment from the address bar before sign-in. Sessions expire after eight hours. To revoke a leaked shortcut and existing sessions, replace both keys and redeploy.
+Sessions expire after eight hours. To revoke all existing sessions, replace `SESSION_SECRET` and redeploy.

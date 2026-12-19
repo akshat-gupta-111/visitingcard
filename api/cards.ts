@@ -7,8 +7,8 @@ type Card = (typeof initial)[number]
 type Snapshot = { team: Card[]; version: string }
 const file = 'directory.json'
 const lifetime = 8 * 3600
-const { ADMIN_PASSWORD, EDITOR_KEY, SESSION_SECRET, BLOB_READ_WRITE_TOKEN } = process.env
-const configured = !!(EDITOR_KEY && ADMIN_PASSWORD && SESSION_SECRET)
+const { ADMIN_PASSWORD, SESSION_SECRET, BLOB_READ_WRITE_TOKEN } = process.env
+const configured = !!(ADMIN_PASSWORD && SESSION_SECRET)
 const cookieName = '__Host-orbit'
 const sign = (s: string) => createHmac('sha256', SESSION_SECRET!).update(s).digest('hex')
 function same(a: unknown, b: string) {
@@ -162,12 +162,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
     const data = await body(req)
     if (data?.action === 'login') {
-      if (!(
-        same(data.key, EDITOR_KEY!) &&
-        same(data.username, 'admin') &&
-        same(data.password, ADMIN_PASSWORD!)
-      )) {
-        return send(401, { error: 'Check your private link, username and password.' })
+      if (!same(data.username, 'admin') || !same(data.password, ADMIN_PASSWORD!)) {
+        return send(401, { error: 'Check your username and password.' })
       }
       setSession(res, true)
       return send(200, { authorized: true })

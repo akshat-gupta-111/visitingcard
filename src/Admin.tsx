@@ -30,7 +30,7 @@ async function photo(file: File) {
   return result
 }
 
-export default function Admin({ accessKey }: { accessKey: string }) {
+export default function Admin() {
   const [state, setState] = useState<Snapshot | null>(null)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState('')
@@ -75,7 +75,7 @@ export default function Admin({ accessKey }: { accessKey: string }) {
     e.preventDefault()
     const values = Object.fromEntries(new FormData(e.currentTarget))
     void task(async () => {
-      await directory({ ...values, action: 'login', key: accessKey })
+      await directory({ ...values, action: 'login' })
       await load()
     })
   }
@@ -151,27 +151,25 @@ export default function Admin({ accessKey }: { accessKey: string }) {
         <form onSubmit={login} className="login panel">
           <LockKeyhole size={26} />
           <h1>Card admin</h1>
-          <p>
-            {accessKey
-              ? 'Sign in to manage your team’s visiting cards.'
-              : 'Open your private admin link to sign in.'}
-          </p>
-          {accessKey && (
-            <>
-              <label>
-                Username
-                <input autoComplete="username" name="username" required />
-              </label>
-              <label>
-                Password
-                <input autoComplete="current-password" name="password" type="password" required />
-              </label>
-              <button className="primary" disabled={busy}>
-                {busy ? 'Checking…' : 'Sign in'}
-                <ArrowRight size={17} />
-              </button>
-            </>
-          )}
+          <p>Sign in to manage your team’s visiting cards.</p>
+          <label>
+            Username
+            <input
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              name="username"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input autoComplete="current-password" name="password" type="password" required />
+          </label>
+          <button className="primary" disabled={busy}>
+            {busy ? 'Checking…' : 'Sign in'}
+            <ArrowRight size={17} />
+          </button>
           {message}
         </form>
       ) : (

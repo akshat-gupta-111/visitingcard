@@ -263,8 +263,7 @@ function Directory() {
 
 const root = createRoot(document.getElementById('root')!)
 if (location.pathname.replace(/\/$/, '') === '/admin') {
-  const key = new URLSearchParams(location.hash.slice(1)).get('key') || ''
   history.replaceState(null, '', '/admin')
   document.title = 'Edit cards · Daksh Orbit'
-  import('./Admin').then(({ default: Admin }) => root.render(<Admin accessKey={key} />))
+  import('./Admin').then(({ default: Admin }) => root.render(<Admin />))
 } else root.render(<Directory />)

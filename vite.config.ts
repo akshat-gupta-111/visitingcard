@@ -12,7 +12,6 @@ export default defineConfig(({ mode }) => ({
         Object.assign(
           process.env,
           loadEnv(mode, process.cwd(), [
-            'EDITOR_KEY',
             'ADMIN_PASSWORD',
             'SESSION_SECRET',
             'BLOB_READ_WRITE_TOKEN',

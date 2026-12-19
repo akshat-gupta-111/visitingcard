@@ -7,7 +7,6 @@ import roster from '../src/team.json' with { type: 'json' }
 // Start an isolated read-only instance with no cloud credentials.
 delete process.env.BLOB_READ_WRITE_TOKEN
 process.env.NODE_ENV = 'development'
-process.env.EDITOR_KEY = randomBytes(32).toString('hex')
 process.env.SESSION_SECRET = randomBytes(48).toString('hex')
 process.env.ADMIN_PASSWORD = randomBytes(20).toString('hex')
 const { default: handler } = await import('../api/cards.ts')
@@ -42,16 +41,22 @@ test('seven unique profiles and their public links are available without a sessi
   }
   assert.deepEqual(data.team, roster)
 })
-test('saving requires an authenticated session and login requires an editor key', async () => {
-  assert.equal((await post(login)).status, 401)
+test('direct login needs the correct username and password and a same-origin request', async () => {
+  assert.equal((await post({ action: 'login' })).status, 401)
+  assert.equal((await post({ ...login, username: 'other' })).status, 401)
+  assert.equal((await post({ ...login, password: 'wrong' })).status, 401)
+  assert.equal((await post(login, '', 'https://example.com')).status, 403)
+})
+
+test('a signed session is required to edit cards', async () => {
   assert.equal((await post({ action: 'save', card: roster[0] })).status, 401)
-  const request = { ...login, key: process.env.EDITOR_KEY }
-  assert.equal((await post(request, '', 'https://example.com')).status, 403)
-  const response = await post(request)
+  const response = await post(login)
   assert.equal(response.status, 200)
   const session = response.headers.get('set-cookie')
   assert.match(session, /Secure; HttpOnly; SameSite=Strict/)
   const cookie = session.split(';')[0]
+  const directory = await fetch(url, { headers: { cookie } })
+  assert.equal((await directory.json()).authorized, true)
   const save = { action: 'save', card: roster[0], version: 'initial' }
   assert.equal((await post(save, cookie + 'x')).status, 401)
   assert.equal(
@@ -68,7 +73,7 @@ test('saving requires an authenticated session and login requires an editor key'
 })
 
 test('contact fields reject invalid numbers and mail links and the robot can have blank contacts', async () => {
-  const auth = await post({ ...login, key: process.env.EDITOR_KEY })
+  const auth = await post(login)
   const cookie = auth.headers.get('set-cookie').split(';')[0]
   const validate = async (card) =>
     (await post({ action: 'save', card, version: 'initial' }, cookie)).status
