@@ -2,14 +2,14 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Globe, LayoutGrid, Orbit, Pause, Play, X } from 'lucide-react'
 import Sky from './Sky'
-import team from './team.json'
+import initial from './team.json'
+import { directory, type Person } from './directory'
 import './style.css'
 
-export type Person = typeof team[number]
 const home = 'https://dakshdynamics.akshatcodes.me'
-const wrap = (i:number) => (i % team.length + team.length) % team.length
+const wrap = (i:number) => (i % initial.length + initial.length) % initial.length
 const number = (i:number) => String(i + 1).padStart(2,'0')
-const currentCard = () => team.findIndex(p=>location.pathname === '/card/' + p.id)
+const currentCard = () => initial.findIndex(p=>location.pathname === '/card/' + p.id)
 
 function Social({type}: {type:'github'|'linkedin'}) {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -78,6 +78,13 @@ function Profile({p,close}:{p:Person, close:()=>void}){
 }
 
 function Directory(){
+  const [team,setTeam]=useState(initial)
+  useEffect(()=>{
+    const refresh=()=>directory().then(data=>setTeam(data.team)).catch(()=>{/* Keep the last working cards offline. */})
+    void refresh()
+    addEventListener('focus',refresh)
+    return ()=>removeEventListener('focus',refresh)
+  },[])
   const [active,setActive]=useState(Math.max(0,currentCard()))
   const [open,setOpen]=useState(currentCard)
   const [grid,setGrid]=useState(false)
