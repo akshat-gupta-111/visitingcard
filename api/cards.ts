@@ -26,11 +26,14 @@ function setSession(res:ServerResponse,active:boolean){
   res.setHeader('Set-Cookie',cookieName+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+(active?lifetime:0))
 }
 
+// The CDN can prefix the same ETag with W/ when serving a compressed response.
+// Read the uncompressed representation and pass the storage validator to ifMatch.
+const storageTag=(tag:string)=>tag.replace(/^W\//,'')
 async function read():Promise<Snapshot>{
-  const data=BLOB_READ_WRITE_TOKEN && await get(file,{access:'private',useCache:false})
+  const data=BLOB_READ_WRITE_TOKEN && await get(file,{access:'private',useCache:false,headers:{'Accept-Encoding':'identity'}})
   if(!data)return {team:initial,version:'initial'}
   if(data.statusCode!==200)throw Error('Storage unavailable')
-  return { team:await new Response(data.stream).json() as Card[], version:data.blob.etag }
+  return { team:await new Response(data.stream).json() as Card[], version:storageTag(data.blob.etag) }
 }
 
 function https(value:string,host?:string){
@@ -110,7 +113,7 @@ export default async function handler(req:IncomingMessage,res:ServerResponse){
       access:'private',addRandomSuffix:false,contentType:'application/json',
       ...(current.version==='initial'?{allowOverwrite:false}:{ifMatch:current.version})
     })
-    return send(200,{team,version:saved.etag,authorized:true})
+    return send(200,{team,version:storageTag(saved.etag),authorized:true})
   }catch(error){
     if(error instanceof BlobPreconditionFailedError)return conflict()
     console.error('Directory request failed',error instanceof Error?error.name:'Unknown error')
