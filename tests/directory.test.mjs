@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
+import { createServer } from 'node:http'
+import { after, test } from 'node:test'
+import roster from '../src/team.json' with { type: 'json' }
+
+// Start an isolated read-only instance with no cloud credentials.
+delete process.env.BLOB_READ_WRITE_TOKEN
+process.env.NODE_ENV = 'development'
+process.env.EDITOR_KEY = randomBytes(32).toString('hex')
+process.env.SESSION_SECRET = randomBytes(48).toString('hex')
+process.env.ADMIN_PASSWORD = randomBytes(20).toString('hex')
+const { default: handler } = await import('../api/cards.ts')
+const server = createServer(handler)
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+after(() => server.close())
+const origin = 'http://127.0.0.1:' + server.address().port
+const url = origin + '/api/cards'
+const login = { action: 'login', username: 'admin', password: process.env.ADMIN_PASSWORD }
+function post(body, cookie = '', from = origin) {
+  return fetch(url, {
+    method: 'POST',
+    headers: { origin: from, 'content-type': 'application/json', cookie },
+    body: JSON.stringify(body),
+  })
+}
+
+test('six unique profiles and their public links are available without a session', async () => {
+  const result = await fetch(url)
+  assert.equal(result.status, 200)
+  const data = await result.json()
+  assert.equal(data.authorized, false)
+  assert.equal(data.team.length, 6)
+  assert.equal(new Set(data.team.map((p) => p.id)).size, 6)
+  for (const p of data.team) {
+    assert.equal(new URL(p.github).hostname, 'github.com')
+    assert.match(new URL(p.linkedin).hostname, /^(www\.)?linkedin\.com$/)
+  }
+  assert.deepEqual(data.team, roster)
+})
+test('saving requires an authenticated session and login requires an editor key', async () => {
+  assert.equal((await post(login)).status, 401)
+  assert.equal((await post({ action: 'save', card: roster[0] })).status, 401)
+  const request = { ...login, key: process.env.EDITOR_KEY }
+  assert.equal((await post(request, '', 'https://example.com')).status, 403)
+  const response = await post(request)
+  assert.equal(response.status, 200)
+  const session = response.headers.get('set-cookie')
+  assert.match(session, /Secure; HttpOnly; SameSite=Strict/)
+  const cookie = session.split(';')[0]
+  const save = { action: 'save', card: roster[0], version: 'initial' }
+  assert.equal((await post(save, cookie + 'x')).status, 401)
+  assert.equal(
+    (await post({ ...save, card: { ...save.card, linkedin: 'https://example.com' } }, cookie))
+      .status,
+    400,
+  )
+  assert.equal(
+    (await post({ ...save, card: { ...save.card, name: 'invalid\nname' } }, cookie)).status,
+    400,
+  )
+  assert.equal((await post(save, cookie)).status, 503)
+  assert.match((await post({ action: 'logout' }, cookie)).headers.get('set-cookie'), /Max-Age=0/)
+})

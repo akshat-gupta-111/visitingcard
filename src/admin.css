@@ -1,49 +1,251 @@
-.admin{padding-bottom:40px}
-.admin h1{font-size:36px;letter-spacing:-.04em;margin-bottom:16px}
-.panel{padding:30px;border:1px solid #2c4669;border-radius:24px;background:linear-gradient(150deg,#101f39,#091326);box-shadow:0 20px 54px #0002}
-.login{width:min(92%,420px);margin:11vh auto 0;box-shadow:0 0 50px #006aff29;border-color:#4068a6}
-.login h1{margin-top:20px}
-.login>svg{color:#6cb4ff}
-.login p,aside>p{font-size:14px;color:#a2b6d0;line-height:1.6;margin:0 0 22px}
-.admin label{display:block;font-size:13px;letter-spacing:-.01em;font-weight:550;color:#c8daef;margin-bottom:18px;min-width:0}
-.admin input,.admin textarea{display:block;width:100%;font:400 14px/1.55 'Inter Variable',sans-serif;border:1px solid #334b71;color:#fff;border-radius:10px;padding:10px 12px;background:#061024;margin-top:7px;resize:vertical;min-width:0}
-.admin .primary,.admin .secondary{display:inline-flex;justify-content:center;align-items:center;background:#226fee;border:1px solid #438eff;font-size:14px;letter-spacing:-.02em;color:white;min-height:44px;padding:0 16px;border-radius:12px;gap:9px;font-weight:540;margin:0;cursor:pointer}
-.admin .primary:not(:disabled):hover{background:#3581ff}
-.admin .secondary{background:#0c1a31;border:1px solid #324969}
-.admin .secondary:hover{background:#183561}
-.admin .secondary:focus-within{outline:2px solid #8cc9ff}
-.admin :disabled{cursor:default}
-.admin button:disabled{opacity:.58}
-.login .primary{width:100%;margin-top:6px}
-.problem,.success{font-size:14px;color:#ffabab}
-.success{color:#91d2ff}
-.problem:not(:empty),.success:not(:empty){margin-top:18px}
-.dashboard{margin:24px auto;width:min(92%,1110px)}
-.selection,.selection button,.editor,.fields,.image-edit,.form-actions{display:flex;gap:12px}
-.selection{padding:4px 0 24px;overflow-x:auto}
-.selection button{flex:1;align-items:center;padding:8px 14px 8px 10px;background:#101a2d;border-radius:14px;border:1px solid #304360;color:#c1cfe5;font-size:14px;font-weight:550}
-.selection button:hover,.selection button[aria-pressed=true]{background:#133461;border-color:#458dff;color:white}
-.selection .portrait{width:36px;padding:1px;font-size:10px;margin:0;box-shadow:none}
-.selection .crop span{font-size:10px}
-.editor{align-items:flex-start;gap:6%}
-.editor>form{flex:1;min-width:0}
-.editor aside{width:32%;margin-right:2%;text-align:center;position:sticky;top:60px;margin-top:24px}
-.editor .slot{width:100%;max-width:330px;margin:0 auto 20px}
-fieldset{padding:0;margin:0;border:0;min-width:0}
-.fields label,.image-edit label:first-child{flex:1}
-.image-edit{align-items:flex-end;margin-bottom:22px}
-.image-edit label{margin-bottom:0}
-.admin input.file{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;pointer-events:none;padding:0;margin:0}
-.form-actions{justify-content:flex-end;border-top:1px solid #2b3c5b;padding-top:20px}
-@media(max-width:800px){
-  .editor{flex-direction:column;align-items:stretch;gap:30px}
-  .editor aside{width:95%;margin:0 auto}
-  .admin header .site span{display:none}
-  .admin header button.secondary{padding:0 9px;font-size:12px;gap:4px;min-height:36px}
-  .panel{padding:22px}
-  .fields{display:block}
-  .admin input,.admin textarea{font-size:16px}
-  .admin .primary,.admin .secondary{font-size:13px;padding:0 12px}
-  .image-edit{flex-wrap:wrap;gap:8px}
-  .image-edit label:first-child{flex-basis:100%}
+.admin {
+  padding-bottom: 40px;
+}
+.admin h1 {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+.panel {
+  padding: 30px;
+  border: 1px solid #2c4669;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #101f39, #091326);
+  box-shadow: 0 20px 54px #0002;
+}
+.login {
+  width: min(92%, 420px);
+  margin: 11vh auto 0;
+  box-shadow: 0 0 50px #006aff29;
+  border-color: #4068a6;
+}
+.login h1 {
+  margin-top: 20px;
+}
+.login > svg {
+  color: #6cb4ff;
+}
+.login p,
+aside > p {
+  font-size: 14px;
+  color: #a2b6d0;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+.admin label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  font-weight: 550;
+  color: #c8daef;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.admin input,
+.admin textarea {
+  display: block;
+  width: 100%;
+  font:
+    400 14px/1.55 'Inter Variable',
+    sans-serif;
+  border: 1px solid #334b71;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #061024;
+  margin-top: 7px;
+  resize: vertical;
+  min-width: 0;
+}
+.admin .primary,
+.admin .secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #226fee;
+  border: 1px solid #438eff;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: white;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  gap: 9px;
+  font-weight: 540;
+  margin: 0;
+  cursor: pointer;
+}
+.admin .primary:not(:disabled):hover {
+  background: #3581ff;
+}
+.admin .secondary {
+  background: #0c1a31;
+  border: 1px solid #324969;
+}
+.admin .secondary:hover {
+  background: #183561;
+}
+.admin .secondary:focus-within {
+  outline: 2px solid #8cc9ff;
+}
+.admin :disabled {
+  cursor: default;
+}
+.admin button:disabled {
+  opacity: 0.58;
+}
+.login .primary {
+  width: 100%;
+  margin-top: 6px;
+}
+.problem,
+.success {
+  font-size: 14px;
+  color: #ffabab;
+}
+.success {
+  color: #91d2ff;
+}
+.problem:not(:empty),
+.success:not(:empty) {
+  margin-top: 18px;
+}
+.dashboard {
+  margin: 24px auto;
+  width: min(92%, 1110px);
+}
+.selection,
+.selection button,
+.editor,
+.fields,
+.image-edit,
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+.selection {
+  padding: 4px 0 24px;
+  overflow-x: auto;
+}
+.selection button {
+  flex: 1;
+  align-items: center;
+  padding: 8px 14px 8px 10px;
+  background: #101a2d;
+  border-radius: 14px;
+  border: 1px solid #304360;
+  color: #c1cfe5;
+  font-size: 14px;
+  font-weight: 550;
+}
+.selection button:hover,
+.selection button[aria-pressed='true'] {
+  background: #133461;
+  border-color: #458dff;
+  color: white;
+}
+.selection .portrait {
+  width: 36px;
+  padding: 1px;
+  font-size: 10px;
+  margin: 0;
+  box-shadow: none;
+}
+.selection .crop span {
+  font-size: 10px;
+}
+.editor {
+  align-items: flex-start;
+  gap: 6%;
+}
+.editor > form {
+  flex: 1;
+  min-width: 0;
+}
+.editor aside {
+  width: 32%;
+  margin-right: 2%;
+  text-align: center;
+  position: sticky;
+  top: 60px;
+  margin-top: 24px;
+}
+.editor .slot {
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto 20px;
+}
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.fields label,
+.image-edit label:first-child {
+  flex: 1;
+}
+.image-edit {
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+.image-edit label {
+  margin-bottom: 0;
+}
+.admin input.file {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 0;
+  margin: 0;
+}
+.form-actions {
+  justify-content: flex-end;
+  border-top: 1px solid #2b3c5b;
+  padding-top: 20px;
+}
+@media (max-width: 800px) {
+  .editor {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 30px;
+  }
+  .editor aside {
+    width: 95%;
+    margin: 0 auto;
+  }
+  .admin header .site span {
+    display: none;
+  }
+  .admin header button.secondary {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
+    min-height: 36px;
+  }
+  .panel {
+    padding: 22px;
+  }
+  .fields {
+    display: block;
+  }
+  .admin input,
+  .admin textarea {
+    font-size: 16px;
+  }
+  .admin .primary,
+  .admin .secondary {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .image-edit {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .image-edit label:first-child {
+    flex-basis: 100%;
+  }
 }
