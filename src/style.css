@@ -582,6 +582,16 @@ h2 {
   margin: clamp(25px, 4svh, 52px) auto 20px;
   gap: 36px;
 }
+@property --download-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 35deg;
+}
+@keyframes download-glint {
+  to {
+    --download-angle: 395deg;
+  }
+}
 .team-download {
   display: inline-flex;
   align-items: center;
@@ -590,13 +600,34 @@ h2 {
   min-height: 45px;
   padding: 0 13px 0 17px;
   border-radius: 30px;
-  background: #fff;
-  border: 1px solid #b9d3fb;
-  box-shadow: 0 3px 8px #2859990b;
+  --paper: #fff;
+  border: 2px solid #3984ff;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 2px #55a3ff26,
+    0 0 9px #2885ff80,
+    0 0 22px #2579ff48;
+  animation: download-glint 5s linear infinite;
   color: #124faf;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+}
+@supports (background: repeating-conic-gradient(blue, cyan)) {
+  .team-download {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-conic-gradient(
+          from var(--download-angle, 35deg),
+          #1c5de9,
+          #388aff 15%,
+          #79efff 23%,
+          #2d94ff 30%,
+          #1c5de9 50%
+        )
+        border-box;
+  }
 }
 .team-download span {
   border-radius: 5px;
@@ -606,10 +637,13 @@ h2 {
   font-weight: 740;
   letter-spacing: 0.035em;
 }
-.team-download:hover {
-  border-color: #719fe6;
-  background: #f6faff;
-  box-shadow: 0 4px 10px #28599912;
+.team-download:hover,
+.team-download:focus-visible {
+  --paper: #f6fbff;
+  box-shadow:
+    0 0 0 2px #55a3ff40,
+    0 0 12px #2885ffa6,
+    0 0 28px #2579ff66;
   transform: translateY(-1px);
 }
 @media (min-width: 1061px) {
