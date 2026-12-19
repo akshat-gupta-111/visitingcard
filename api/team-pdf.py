@@ -131,7 +131,8 @@ def draw_card(pdf, person, number, h):
         pdf.drawPath(curve, fill=int(i == 5), stroke=1)
     text(pdf, 344, 17, f"DD {number:02}", 10, white, "Courier-Bold")
 
-    pdf.drawImage(str(PUBLIC / "mark.webp"), 41, 172, 26, 21, mask="auto")
+    logo = ImageReader(BytesIO((PUBLIC / "mark.webp").read_bytes()))
+    pdf.drawImage(logo, 41, 172, 26, 21, mask="auto")
     text(pdf, 72, 178, "Daksh Dynamics", 13, INK, BOLD)
     text(pdf, 43, 132, person["name"], 26.5, INK, BOLD, 222)
     title_size = 13.5
@@ -281,7 +282,12 @@ class handler(BaseHTTPRequestHandler):
                 team = json.load(response)["team"]
             content = render(team)
         except (OSError, ValueError, KeyError) as error:
-            print("Team export failed", type(error).__name__, file=sys.stderr)
+            print(
+                "Team export failed",
+                type(error).__name__,
+                getattr(error, "filename", None),
+                file=sys.stderr,
+            )
             self.send_error(503, "Could not prepare the team PDF. Please retry.")
             return
         self.send_response(200)

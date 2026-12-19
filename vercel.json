@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/team-pdf.py": {
+      "includeFiles": "{public/mark.webp,public/team/*.webp,pdf-assets/*.ttf}",
       "excludeFiles": "{node_modules/**,dist/**,tests/**,src/**,public/preview.jpg}"
     }
   },
